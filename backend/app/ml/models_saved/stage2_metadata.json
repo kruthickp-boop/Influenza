@@ -1,0 +1,259 @@
+{
+  "stage": "Stage 2 - Engagement Prediction",
+  "best_model": "Gradient Boosting (metadata + sentiment)",
+  "results": {
+    "majority_baseline": {
+      "accuracy": 0.5,
+      "macro_f1": 0.2222222222222222
+    },
+    "metadata_only": {
+      "accuracy": 0.5,
+      "macro_f1": 0.2227808316182327
+    },
+    "full_model_mlp": {
+      "accuracy": 0.5,
+      "macro_precision": 0.16666666666666666,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.2222222222222222,
+      "macro_roc_auc": 0.4935289986282579,
+      "confusion_matrix": [
+        [
+          2250,
+          0,
+          0
+        ],
+        [
+          1125,
+          0,
+          0
+        ],
+        [
+          1125,
+          0,
+          0
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "accuracy": 0.49177777777777776,
+      "macro_f1": 0.23587044523413644
+    }
+  },
+  "ablation": {
+    "sentiment_gain_f1": -0.0005586093960104899,
+    "sentiment_contributes": false
+  },
+  "cross_validation": {
+    "mean_f1": 0.22255645546922248,
+    "std_f1": 0.0006561891445346907
+  },
+  "training_date": "2026-11-01T21:52:34.878362",
+  "training_samples": 29999,
+  "test_samples": 4500,
+  "feature_count": 14,
+  "features_used": [
+    "log_followers",
+    "hashtags_count",
+    "caption_length",
+    "has_call_to_action",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "account_type_encoded",
+    "media_type_encoded",
+    "content_category_encoded",
+    "traffic_source_encoded",
+    "sentiment_score"
+  ],
+  "excluded_features": [
+    "likes",
+    "comments",
+    "shares",
+    "saves",
+    "reach",
+    "impressions",
+    "(excluded to prevent data leakage - these define the target)"
+  ],
+  "oof_stacking": {
+    "mlp": {
+      "mean_accuracy": 0.5,
+      "mean_f1": 0.2226,
+      "std_f1": 0.0007,
+      "mean_qwk": 0.0001,
+      "std_qwk": 0.0002,
+      "per_fold_f1": [
+        0.2222,
+        0.2222,
+        0.2239,
+        0.2222,
+        0.2222
+      ],
+      "per_fold_qwk": [
+        0.0,
+        0.0,
+        0.0005,
+        0.0,
+        0.0
+      ]
+    },
+    "gradient_boosting": {
+      "mean_accuracy": 0.4995,
+      "mean_f1": 0.226,
+      "std_f1": 0.0014,
+      "mean_qwk": 0.0014,
+      "std_qwk": 0.0025,
+      "per_fold_f1": [
+        0.2259,
+        0.2241,
+        0.2284,
+        0.226,
+        0.2254
+      ],
+      "per_fold_qwk": [
+        -0.0006,
+        -0.0005,
+        0.006,
+        0.0021,
+        0.0001
+      ]
+    },
+    "random_forest": {
+      "mean_accuracy": 0.5001,
+      "mean_f1": 0.2226,
+      "std_f1": 0.0004,
+      "mean_qwk": 0.0003,
+      "std_qwk": 0.0005,
+      "per_fold_f1": [
+        0.2227,
+        0.2227,
+        0.2222,
+        0.2222,
+        0.2232
+      ],
+      "per_fold_qwk": [
+        0.0011,
+        0.0003,
+        -0.0002,
+        -0.0002,
+        0.0007
+      ]
+    },
+    "stacked_ensemble": {
+      "mean_accuracy": 0.5,
+      "mean_f1": 0.2222,
+      "std_f1": 0.0,
+      "mean_qwk": 0.0,
+      "std_qwk": 0.0,
+      "per_fold_f1": [
+        0.2222,
+        0.2222,
+        0.2222,
+        0.2222,
+        0.2222
+      ],
+      "per_fold_qwk": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "qwk_metric": {
+    "stacked_ensemble_oof_qwk": 0.0,
+    "stacked_ensemble_gold_qwk": 0.0
+  },
+  "gold_test_evaluation": {
+    "mlp": {
+      "accuracy": 0.3333,
+      "macro_f1": 0.1709,
+      "qwk": 0.0,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "accuracy": 0.1,
+      "macro_f1": 0.0952,
+      "qwk": -0.3256,
+      "confusion_matrix": [
+        [
+          3,
+          5,
+          2
+        ],
+        [
+          0,
+          0,
+          10
+        ],
+        [
+          8,
+          2,
+          0
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 0.2667,
+      "macro_f1": 0.1817,
+      "qwk": -0.0889,
+      "confusion_matrix": [
+        [
+          7,
+          3,
+          0
+        ],
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          9,
+          1,
+          0
+        ]
+      ]
+    },
+    "stacked_ensemble": {
+      "accuracy": 0.3333,
+      "macro_f1": 0.1667,
+      "qwk": 0.0,
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

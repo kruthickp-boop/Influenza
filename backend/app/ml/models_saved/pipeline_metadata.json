@@ -1,0 +1,130 @@
+{
+  "pipeline": "INFLUENZA Two-Stage ML Pipeline",
+  "description": "Stage 1 classifies sentiment; Stage 2 predicts engagement using sentiment + metadata",
+  "methodology": "Per project report: VADER baseline + MLP (simulating LSTM/BERT + Multi-input DNN)",
+  "stage1": {
+    "stage": "Stage 1 - Sentiment Classification",
+    "models": {
+      "vader_baseline": {
+        "type": "VADER (NLTK lexicon-based)",
+        "description": "Rule-based sentiment analysis as baseline (per report methodology)",
+        "thresholds": {
+          "positive": ">= 0.05",
+          "negative": "<= -0.05",
+          "neutral": "between"
+        }
+      },
+      "text_model": {
+        "type": "TF-IDF + MLP Neural Network",
+        "description": "Simulates LSTM/BERT approach using TF-IDF features + multi-layer perceptron",
+        "accuracy": 0.5789473684210527,
+        "macro_f1": 0.24444444444444444,
+        "architecture": "TF-IDF(5000 features) -> MLP(128, 64) -> Softmax(3)",
+        "regularization": "L2 (alpha=1e-4), early stopping"
+      },
+      "feature_model": {
+        "type": "MLP Neural Network on engagement features",
+        "description": "Predicts sentiment from post engagement metrics",
+        "accuracy": 0.496,
+        "macro_f1": 0.3086436515719159,
+        "architecture": "Features(13) -> MLP(64, 32) -> Softmax(3)"
+      }
+    },
+    "training_date": "2026-11-01T21:52:00.597321",
+    "training_samples": 5000
+  },
+  "stage2": {
+    "stage": "Stage 2 - Engagement Prediction",
+    "best_model": "Gradient Boosting (metadata + sentiment)",
+    "results": {
+      "majority_baseline": {
+        "accuracy": 0.5,
+        "macro_f1": 0.2222222222222222
+      },
+      "metadata_only": {
+        "accuracy": 0.5,
+        "macro_f1": 0.2227808316182327
+      },
+      "full_model_mlp": {
+        "accuracy": 0.5,
+        "macro_precision": 0.16666666666666666,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.2222222222222222,
+        "macro_roc_auc": 0.4935289986282579,
+        "confusion_matrix": [
+          [
+            2250,
+            0,
+            0
+          ],
+          [
+            1125,
+            0,
+            0
+          ],
+          [
+            1125,
+            0,
+            0
+          ]
+        ]
+      },
+      "gradient_boosting": {
+        "accuracy": 0.49177777777777776,
+        "macro_f1": 0.23587044523413644
+      }
+    },
+    "ablation": {
+      "sentiment_gain_f1": -0.0005586093960104899,
+      "sentiment_contributes": false
+    },
+    "cross_validation": {
+      "mean_f1": 0.22255645546922248,
+      "std_f1": 0.0006561891445346907
+    },
+    "training_date": "2026-11-01T21:52:34.878362",
+    "training_samples": 29999,
+    "test_samples": 4500,
+    "feature_count": 14,
+    "features_used": [
+      "log_followers",
+      "hashtags_count",
+      "caption_length",
+      "has_call_to_action",
+      "hour_sin",
+      "hour_cos",
+      "day_sin",
+      "day_cos",
+      "is_weekend",
+      "account_type_encoded",
+      "media_type_encoded",
+      "content_category_encoded",
+      "traffic_source_encoded",
+      "sentiment_score"
+    ],
+    "excluded_features": [
+      "likes",
+      "comments",
+      "shares",
+      "saves",
+      "reach",
+      "impressions",
+      "(excluded to prevent data leakage - these define the target)"
+    ]
+  },
+  "training_date": "2026-11-01T21:52:34.883196",
+  "datasets": {
+    "instagram_analytics": {
+      "records": 29999,
+      "source": "Kaggle"
+    },
+    "instagram_reach": {
+      "records": 100,
+      "source": "Kaggle"
+    },
+    "social_media_engagement": {
+      "records": 5000,
+      "source": "Kaggle"
+    }
+  }
+}

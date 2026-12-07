@@ -1,0 +1,52 @@
+{
+  "feature_columns": [
+    "log_followers",
+    "hashtags_count",
+    "caption_length",
+    "has_call_to_action",
+    "hour_sin",
+    "hour_cos",
+    "day_sin",
+    "day_cos",
+    "is_weekend",
+    "account_type_encoded",
+    "media_type_encoded",
+    "content_category_encoded",
+    "traffic_source_encoded",
+    "sentiment_score"
+  ],
+  "account_types": [
+    "brand",
+    "creator"
+  ],
+  "media_types": [
+    "carousel",
+    "image",
+    "reel"
+  ],
+  "content_categories": [
+    "Beauty",
+    "Comedy",
+    "Fashion",
+    "Fitness",
+    "Food",
+    "Lifestyle",
+    "Music",
+    "Photography",
+    "Technology",
+    "Travel"
+  ],
+  "traffic_sources": [
+    "Explore",
+    "External",
+    "Hashtags",
+    "Home Feed",
+    "Profile",
+    "Reels Feed"
+  ],
+  "engagement_classes": [
+    "High",
+    "Low",
+    "Medium"
+  ]
+}

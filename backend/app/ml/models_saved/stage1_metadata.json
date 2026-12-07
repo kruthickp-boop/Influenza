@@ -1,0 +1,31 @@
+{
+  "stage": "Stage 1 - Sentiment Classification",
+  "models": {
+    "vader_baseline": {
+      "type": "VADER (NLTK lexicon-based)",
+      "description": "Rule-based sentiment analysis as baseline (per report methodology)",
+      "thresholds": {
+        "positive": ">= 0.05",
+        "negative": "<= -0.05",
+        "neutral": "between"
+      }
+    },
+    "text_model": {
+      "type": "TF-IDF + MLP Neural Network",
+      "description": "Simulates LSTM/BERT approach using TF-IDF features + multi-layer perceptron",
+      "accuracy": 0.5789473684210527,
+      "macro_f1": 0.24444444444444444,
+      "architecture": "TF-IDF(5000 features) -> MLP(128, 64) -> Softmax(3)",
+      "regularization": "L2 (alpha=1e-4), early stopping"
+    },
+    "feature_model": {
+      "type": "MLP Neural Network on engagement features",
+      "description": "Predicts sentiment from post engagement metrics",
+      "accuracy": 0.496,
+      "macro_f1": 0.3086436515719159,
+      "architecture": "Features(13) -> MLP(64, 32) -> Softmax(3)"
+    }
+  },
+  "training_date": "2026-11-01T21:52:00.597321",
+  "training_samples": 5000
+}

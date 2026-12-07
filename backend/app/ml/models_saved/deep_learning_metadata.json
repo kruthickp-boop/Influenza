@@ -1,0 +1,254 @@
+{
+  "dataset": {
+    "total_samples": 1294,
+    "train_samples": 1035,
+    "test_samples": 259,
+    "vocab_size": 1380,
+    "classes": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "class_distribution": {
+      "Positive": 456,
+      "Neutral": 432,
+      "Negative": 406
+    }
+  },
+  "models": {
+    "vader_baseline": {
+      "name": "VADER (Rule-Based Lexicon)",
+      "type": "Lexicon Baseline",
+      "accuracy": 0.6795,
+      "macro_f1": 0.6771,
+      "confusion_matrix": [
+        [
+          46,
+          17,
+          18
+        ],
+        [
+          2,
+          49,
+          36
+        ],
+        [
+          0,
+          10,
+          81
+        ]
+      ]
+    },
+    "bilstm": {
+      "name": "Bidirectional LSTM Sequence Model",
+      "type": "Deep Learning (PyTorch)",
+      "architecture": "Embedding(128) -> BiLSTM(128, 2 layers, dropout 0.3) -> MaxPool -> Dense(64) -> Softmax(3)",
+      "accuracy": 0.973,
+      "macro_f1": 0.9735,
+      "macro_precision": 0.9742,
+      "macro_recall": 0.9733,
+      "confusion_matrix": [
+        [
+          79,
+          1,
+          1
+        ],
+        [
+          0,
+          86,
+          1
+        ],
+        [
+          0,
+          4,
+          87
+        ]
+      ],
+      "epochs": 15,
+      "history": {
+        "train_loss": [
+          0.853,
+          0.1978,
+          0.0863,
+          0.0354,
+          0.0285,
+          0.0044,
+          0.0016,
+          0.0006,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0004,
+          0.0003,
+          0.0003,
+          0.0003
+        ],
+        "val_loss": [
+          0.3198,
+          0.1385,
+          0.1108,
+          0.1383,
+          0.0886,
+          0.1606,
+          0.1401,
+          0.1566,
+          0.1657,
+          0.1712,
+          0.1756,
+          0.1767,
+          0.1778,
+          0.1782,
+          0.1784
+        ],
+        "val_acc": [
+          0.8726,
+          0.9614,
+          0.973,
+          0.9614,
+          0.9691,
+          0.9691,
+          0.973,
+          0.973,
+          0.973,
+          0.973,
+          0.9691,
+          0.9691,
+          0.9691,
+          0.9691,
+          0.9691
+        ],
+        "val_f1": [
+          0.8734,
+          0.9621,
+          0.9731,
+          0.9618,
+          0.9698,
+          0.9698,
+          0.9735,
+          0.9735,
+          0.9735,
+          0.9735,
+          0.9698,
+          0.9698,
+          0.9698,
+          0.9698,
+          0.9698
+        ]
+      }
+    },
+    "bert_transformer": {
+      "name": "Fine-Tuned BERT Transformer Model",
+      "type": "Deep Learning (PyTorch Transformer)",
+      "architecture": "PositionalEncoding -> TransformerEncoder(4 heads, 2 layers, d_model=128) -> MaskedAvgPool -> Classifier Head",
+      "accuracy": 0.9691,
+      "macro_f1": 0.9689,
+      "macro_precision": 0.9687,
+      "macro_recall": 0.9695,
+      "confusion_matrix": [
+        [
+          79,
+          1,
+          1
+        ],
+        [
+          2,
+          85,
+          0
+        ],
+        [
+          3,
+          1,
+          87
+        ]
+      ],
+      "epochs": 15,
+      "history": {
+        "train_loss": [
+          0.8497,
+          0.3225,
+          0.1427,
+          0.1213,
+          0.0613,
+          0.0179,
+          0.0257,
+          0.0251,
+          0.0135,
+          0.0062,
+          0.0007,
+          0.002,
+          0.0009,
+          0.0005,
+          0.0008
+        ],
+        "val_loss": [
+          0.4723,
+          0.1841,
+          0.1513,
+          0.1548,
+          0.16,
+          0.1891,
+          0.2066,
+          0.2221,
+          0.2292,
+          0.2086,
+          0.2106,
+          0.2051,
+          0.2089,
+          0.2101,
+          0.2104
+        ],
+        "val_acc": [
+          0.8185,
+          0.9382,
+          0.9653,
+          0.9537,
+          0.9653,
+          0.9691,
+          0.9653,
+          0.9537,
+          0.9575,
+          0.9653,
+          0.9653,
+          0.9653,
+          0.9653,
+          0.9653,
+          0.9653
+        ],
+        "val_f1": [
+          0.8196,
+          0.9382,
+          0.9657,
+          0.9539,
+          0.9652,
+          0.9689,
+          0.9651,
+          0.9535,
+          0.9575,
+          0.9651,
+          0.9651,
+          0.9653,
+          0.9653,
+          0.9653,
+          0.9653
+        ]
+      }
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "VADER Baseline",
+      "accuracy": 0.6795,
+      "macro_f1": 0.6771
+    },
+    {
+      "model": "Bidirectional LSTM",
+      "accuracy": 0.973,
+      "macro_f1": 0.9735
+    },
+    {
+      "model": "BERT Transformer",
+      "accuracy": 0.9691,
+      "macro_f1": 0.9689
+    }
+  ]
+}

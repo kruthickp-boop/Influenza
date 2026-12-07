@@ -1,0 +1,204 @@
+{
+  "description": "Stage 2 Advanced: OOF 5-Fold Stacking + QWK + Gold Test",
+  "oof_5fold_stacking": {
+    "n_folds": 5,
+    "base_learners": [
+      "mlp",
+      "gradient_boosting",
+      "random_forest"
+    ],
+    "meta_learner": "LogisticRegression(multinomial)",
+    "meta_feature_dim": 9,
+    "per_model_oof_metrics": {
+      "mlp": {
+        "mean_accuracy": 0.5,
+        "mean_f1": 0.2226,
+        "std_f1": 0.0007,
+        "mean_qwk": 0.0001,
+        "std_qwk": 0.0002,
+        "per_fold_f1": [
+          0.2222,
+          0.2222,
+          0.2239,
+          0.2222,
+          0.2222
+        ],
+        "per_fold_qwk": [
+          0.0,
+          0.0,
+          0.0005,
+          0.0,
+          0.0
+        ]
+      },
+      "gradient_boosting": {
+        "mean_accuracy": 0.4995,
+        "mean_f1": 0.226,
+        "std_f1": 0.0014,
+        "mean_qwk": 0.0014,
+        "std_qwk": 0.0025,
+        "per_fold_f1": [
+          0.2259,
+          0.2241,
+          0.2284,
+          0.226,
+          0.2254
+        ],
+        "per_fold_qwk": [
+          -0.0006,
+          -0.0005,
+          0.006,
+          0.0021,
+          0.0001
+        ]
+      },
+      "random_forest": {
+        "mean_accuracy": 0.5001,
+        "mean_f1": 0.2226,
+        "std_f1": 0.0004,
+        "mean_qwk": 0.0003,
+        "std_qwk": 0.0005,
+        "per_fold_f1": [
+          0.2227,
+          0.2227,
+          0.2222,
+          0.2222,
+          0.2232
+        ],
+        "per_fold_qwk": [
+          0.0011,
+          0.0003,
+          -0.0002,
+          -0.0002,
+          0.0007
+        ]
+      },
+      "stacked_ensemble": {
+        "mean_accuracy": 0.5,
+        "mean_f1": 0.2222,
+        "std_f1": 0.0,
+        "mean_qwk": 0.0,
+        "std_qwk": 0.0,
+        "per_fold_f1": [
+          0.2222,
+          0.2222,
+          0.2222,
+          0.2222,
+          0.2222
+        ],
+        "per_fold_qwk": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "quadratic_weighted_kappa": {
+    "description": "QWK measures ordinal agreement between predictions and ground truth, penalising large ordinal misclassifications (e.g. Low predicted as High) more than near misses (Low predicted as Medium).",
+    "formula": "kappa = 1 - sum(w_ij * O_ij) / sum(w_ij * E_ij), w_ij = (i-j)^2 / (K-1)^2",
+    "best_model_oof_qwk": 0.0
+  },
+  "gold_test_subset": {
+    "description": "30 hand-labelled influencer post scenarios covering edge cases (bought followers, micro-influencers, niche variety, time-of-day effects)",
+    "total_samples": 30,
+    "class_distribution": {
+      "High": 10,
+      "Medium": 10,
+      "Low": 10
+    },
+    "evaluation_results": {
+      "mlp": {
+        "accuracy": 0.3333,
+        "macro_f1": 0.1709,
+        "qwk": 0.0,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            1
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      "gradient_boosting": {
+        "accuracy": 0.1,
+        "macro_f1": 0.0952,
+        "qwk": -0.3256,
+        "confusion_matrix": [
+          [
+            3,
+            5,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            8,
+            2,
+            0
+          ]
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.2667,
+        "macro_f1": 0.1817,
+        "qwk": -0.0889,
+        "confusion_matrix": [
+          [
+            7,
+            3,
+            0
+          ],
+          [
+            8,
+            1,
+            1
+          ],
+          [
+            9,
+            1,
+            0
+          ]
+        ]
+      },
+      "stacked_ensemble": {
+        "accuracy": 0.3333,
+        "macro_f1": 0.1667,
+        "qwk": 0.0,
+        "confusion_matrix": [
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "training_date": "2026-11-02T18:06:00.217517"
+}
